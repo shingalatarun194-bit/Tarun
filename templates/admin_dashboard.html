@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard - Farm Intel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+  <main>
+    <div class="container-fluid">
+      <h2 class="section-title">Admin Dashboard</h2>
+      <p class="text-muted mb-4" id="admin-welcome">Loading...</p>
+      <ul class="nav nav-tabs mb-3" id="adminTabs">
+        <li class="nav-item"><a class="nav-link active" href="#crud-crops" data-bs-toggle="tab">Crops</a></li>
+        <li class="nav-item"><a class="nav-link" href="#crud-fertilizers" data-bs-toggle="tab">Fertilizers</a></li>
+        <li class="nav-item"><a class="nav-link" href="#crud-schemes" data-bs-toggle="tab">Schemes</a></li>
+        <li class="nav-item"><a class="nav-link" href="#crud-prices" data-bs-toggle="tab">Market Prices</a></li>
+        <li class="nav-item"><a class="nav-link" href="#crud-agro" data-bs-toggle="tab">Agro Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#admin-logs" data-bs-toggle="tab">Admin Logs</a></li>
+      </ul>
+      <div class="tab-content">
+        <!-- Crops CRUD -->
+        <div class="tab-pane fade show active" id="crud-crops">
+          <div class="row">
+            <div class="col-md-4">
+              <div class="card card-farm mb-3"><div class="card-header">Add / Edit Crop</div><div class="card-body">
+                <form id="form-crop">
+                  <input type="hidden" id="crop-id">
+                  <div class="mb-2"><label class="form-label">Name</label><input type="text" class="form-control" id="crop-name" required></div>
+                  <div class="mb-2"><label class="form-label">Description</label><textarea class="form-control" id="crop-desc" rows="2"></textarea></div>
+                  <div class="mb-2"><label class="form-label">Season</label><input type="text" class="form-control" id="crop-season"></div>
+                  <div class="mb-2"><label class="form-label">Growing period (days)</label><input type="number" class="form-control" id="crop-days"></div>
+                  <div class="mb-2"><label class="form-label">Water requirements</label><input type="text" class="form-control" id="crop-water"></div>
+                  <div class="mb-2"><label class="form-label">Fertilizer IDs (comma)</label><input type="text" class="form-control" id="crop-fertilizer-ids" placeholder="e.g. 1,2"></div>
+                  <button type="submit" class="btn btn-farm me-1">Save</button><button type="button" class="btn btn-outline-secondary" id="crop-clear">Clear</button>
+                </form>
+              </div></div>
+            <div class="col-md-8"><div class="card card-farm"><div class="card-header">Crops</div><div class="card-body p-0"><div class="table-responsive"><table class="table table-farm mb-0"><thead><tr><th>ID</th><th>Name</th><th>Season</th><th>Actions</th></tr></thead><tbody id="table-crops"></tbody></table></div></div></div></div>
+          </div>
+        </div>
+        <!-- Fertilizers CRUD -->
+        <div class="tab-pane fade" id="crud-fertilizers">
+          <div class="row">
+            <div class="col-md-4">
+              <div class="card card-farm mb-3"><div class="card-header">Add / Edit Fertilizer</div><div class="card-body">
+                <form id="form-fertilizer">
+                  <input type="hidden" id="fertilizer-id">
+                  <div class="mb-2"><label class="form-label">Name</label><input type="text" class="form-control" id="fertilizer-name" required></div>
+                  <div class="mb-2"><label class="form-label">Type</label><input type="text" class="form-control" id="fertilizer-type"></div>
+                  <div class="mb-2"><label class="form-label">NPK ratio</label><input type="text" class="form-control" id="fertilizer-npk"></div>
+                  <div class="mb-2"><label class="form-label">Usage</label><textarea class="form-control" id="fertilizer-usage" rows="2"></textarea></div>
+                  <button type="submit" class="btn btn-farm me-1">Save</button><button type="button" class="btn btn-outline-secondary" id="fertilizer-clear">Clear</button>
+                </form>
+              </div></div>
+            <div class="col-md-8"><div class="card card-farm"><div class="card-header">Fertilizers</div><div class="card-body p-0"><div class="table-responsive"><table class="table table-farm mb-0"><thead><tr><th>ID</th><th>Name</th><th>Type</th><th>NPK</th><th>Actions</th></tr></thead><tbody id="table-fertilizers"></tbody></table></div></div></div></div>
+          </div>
+        </div>
+        <!-- Schemes CRUD -->
+        <div class="tab-pane fade" id="crud-schemes">
+          <div class="row">
+            <div class="col-md-4">
+              <div class="card card-farm mb-3"><div class="card-header">Add / Edit Scheme</div><div class="card-body">
+                <form id="form-scheme">
+                  <input type="hidden" id="scheme-id">
+                  <div class="mb-2"><label class="form-label">Name</label><input type="text" class="form-control" id="scheme-name" required></div>
+                  <div class="mb-2"><label class="form-label">Description</label><textarea class="form-control" id="scheme-desc" rows="2"></textarea></div>
+                  <div class="mb-2"><label class="form-label">Eligibility</label><textarea class="form-control" id="scheme-eligibility" rows="2"></textarea></div>
+                  <div class="mb-2"><label class="form-label">Benefits</label><textarea class="form-control" id="scheme-benefits" rows="2"></textarea></div>
+                  <div class="mb-2"><label class="form-label">Deadline (YYYY-MM-DD)</label><input type="date" class="form-control" id="scheme-deadline"></div>
+                  <div class="mb-2"><label class="form-label">Link</label><input type="url" class="form-control" id="scheme-link"></div>
+                  <button type="submit" class="btn btn-farm me-1">Save</button><button type="button" class="btn btn-outline-secondary" id="scheme-clear">Clear</button>
+                </form>
+              </div></div>
+            <div class="col-md-8"><div class="card card-farm"><div class="card-header">Schemes</div><div class="card-body p-0"><div class="table-responsive"><table class="table table-farm mb-0"><thead><tr><th>ID</th><th>Name</th><th>Deadline</th><th>Actions</th></tr></thead><tbody id="table-schemes"></tbody></table></div></div></div></div>
+          </div>
+        </div>
+        <!-- Market prices CRUD -->
+        <div class="tab-pane fade" id="crud-prices">
+          <div class="row">
+            <div class="col-md-4">
+              <div class="card card-farm mb-3"><div class="card-header">Add / Edit Market Price</div><div class="card-body">
+                <form id="form-price">
+                  <input type="hidden" id="price-id">
+                  <div class="mb-2"><label class="form-label">Crop ID</label><input type="number" class="form-control" id="price-crop-id" required></div>
+                  <div class="mb-2"><label class="form-label">Market name</label><input type="text" class="form-control" id="price-market"></div>
+                  <div class="mb-2"><label class="form-label">Price per kg (₹)</label><input type="number" step="0.01" class="form-control" id="price-value" required></div>
+                  <div class="mb-2"><label class="form-label">Date</label><input type="date" class="form-control" id="price-date"></div>
+                  <div class="mb-2"><label class="form-label">Source</label><input type="text" class="form-control" id="price-source"></div>
+                  <button type="submit" class="btn btn-farm me-1">Save</button><button type="button" class="btn btn-outline-secondary" id="price-clear">Clear</button>
+                </form>
+              </div></div>
+            <div class="col-md-8"><div class="card card-farm"><div class="card-header">Market Prices</div><div class="card-body p-0"><div class="table-responsive"><table class="table table-farm mb-0"><thead><tr><th>ID</th><th>Crop</th><th>Market</th><th>Price/kg</th><th>Date</th><th>Actions</th></tr></thead><tbody id="table-prices"></tbody></table></div></div></div></div>
+          </div>
+        </div>
+        <!-- Agro services CRUD -->
+        <div class="tab-pane fade" id="crud-agro">
+          <div class="row">
+            <div class="col-md-4">
+              <div class="card card-farm mb-3"><div class="card-header">Add / Edit Agro Service</div><div class="card-body">
+                <form id="form-agro">
+                  <input type="hidden" id="agro-id">
+                  <div class="mb-2"><label class="form-label">Name</label><input type="text" class="form-control" id="agro-name" required></div>
+                  <div class="mb-2"><label class="form-label">Type</label><input type="text" class="form-control" id="agro-type"></div>
+                  <div class="mb-2"><label class="form-label">Contact person</label><input type="text" class="form-control" id="agro-contact"></div>
+                  <div class="mb-2"><label class="form-label">Phone</label><input type="text" class="form-control" id="agro-phone"></div>
+                  <div class="mb-2"><label class="form-label">Address</label><textarea class="form-control" id="agro-address" rows="2"></textarea></div>
+                  <div class="mb-2"><label class="form-label">District</label><input type="text" class="form-control" id="agro-district"></div>
+                  <button type="submit" class="btn btn-farm me-1">Save</button><button type="button" class="btn btn-outline-secondary" id="agro-clear">Clear</button>
+                </form>
+              </div></div>
+            <div class="col-md-8"><div class="card card-farm"><div class="card-header">Agro Services</div><div class="card-body p-0"><div class="table-responsive"><table class="table table-farm mb-0"><thead><tr><th>ID</th><th>Name</th><th>Type</th><th>District</th><th>Phone</th><th>Actions</th></tr></thead><tbody id="table-agro"></tbody></table></div></div></div></div>
+          </div>
+        </div>
+        <!-- Admin logs -->
+        <div class="tab-pane fade" id="admin-logs">
+          <div class="card card-farm"><div class="card-header">Admin activity logs</div><div class="card-body p-0"><div class="table-responsive"><table class="table table-farm mb-0"><thead><tr><th>Time</th><th>Admin</th><th>Action</th><th>Entity</th><th>Details</th></tr></thead><tbody id="table-logs"></tbody></table></div></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="footer-placeholder"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/static/js/layout.js"></script>
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/admin.js"></script>
+</body>
+</html>

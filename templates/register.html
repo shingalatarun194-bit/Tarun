@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register - Farm Intel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+  <main>
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-5">
+          <div class="card card-farm">
+            <div class="card-header">Register</div>
+            <div class="card-body">
+              <div id="reg-msg" class="alert d-none"></div>
+              <form id="register-form">
+                <div class="mb-3">
+                  <label class="form-label">Name</label>
+                  <input type="text" class="form-control" name="name" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Email</label>
+                  <input type="email" class="form-control" name="email" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Password</label>
+                  <input type="password" class="form-control" name="password" required minlength="6">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Phone</label>
+                  <input type="text" class="form-control" name="phone">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Role</label>
+                  <select class="form-select" name="role">
+                    <option value="farmer">Farmer</option>
+                    <option value="admin">Admin</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-farm w-100">Register</button>
+              </form>
+              <p class="mt-3 mb-0 text-center"><a href="/login">Login</a> if you already have an account.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="footer-placeholder"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/static/js/layout.js"></script>
+  <script src="/static/js/app.js"></script>
+  <script>
+    (function () {
+      const api = window.FarmIntel.api;
+      const form = document.getElementById('register-form');
+      const msg = document.getElementById('reg-msg');
+      function showMsg(text, isError) {
+        msg.textContent = text;
+        msg.classList.remove('alert-success', 'alert-danger', 'd-none');
+        msg.classList.add(isError ? 'alert-danger' : 'alert-success');
+      }
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const fd = new FormData(form);
+        api.post('/api/register', {
+          name: fd.get('name'),
+          email: fd.get('email'),
+          password: fd.get('password'),
+          phone: fd.get('phone') || '',
+          role: fd.get('role') || 'farmer'
+        })
+          .then(function (r) {
+            if (!r.ok) return r.json().then(function (d) { throw new Error(d.error || 'Registration failed'); });
+            return r.json();
+          })
+          .then(function () {
+            showMsg('Registered. Redirecting to login...', false);
+            setTimeout(function () { window.location.href = '/login'; }, 1200);
+          })
+          .catch(function (err) {
+            showMsg(err.message || 'Registration failed', true);
+          });
+      });
+    })();
+  </script>
+</body>
+</html>

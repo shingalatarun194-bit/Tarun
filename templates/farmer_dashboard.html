@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Farmer Dashboard - Farm Intel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+  <main>
+    <div class="container">
+      <h2 class="section-title">Farmer Dashboard</h2>
+      <p class="text-muted mb-4" id="welcome-msg">Loading...</p>
+      <ul class="nav nav-tabs mb-3" id="dashTabs">
+        <li class="nav-item"><a class="nav-link active" href="#crops" data-bs-toggle="tab">Crops & Fertilizers</a></li>
+        <li class="nav-item"><a class="nav-link" href="#schemes" data-bs-toggle="tab">Government Schemes</a></li>
+        <li class="nav-item"><a class="nav-link" href="#prices" data-bs-toggle="tab">Market Prices</a></li>
+        <li class="nav-item"><a class="nav-link" href="#agro" data-bs-toggle="tab">Nearby Agro Services</a></li>
+      </ul>
+      <div class="tab-content">
+        <div class="tab-pane fade show active" id="crops">
+          <div class="card card-farm"><div class="card-header">Crop information & fertilizer guidance</div><div class="card-body"><div id="dash-crops">Loading...</div></div></div>
+        </div>
+        <div class="tab-pane fade" id="schemes">
+          <div class="card card-farm"><div class="card-header">Government schemes</div><div class="card-body"><div id="dash-schemes">Loading...</div></div></div>
+        </div>
+        <div class="tab-pane fade" id="prices">
+          <div class="card card-farm"><div class="card-header">Market prices</div><div class="card-body"><div id="dash-prices">Loading...</div></div></div>
+        </div>
+        <div class="tab-pane fade" id="agro">
+          <div class="card card-farm"><div class="card-header">Nearby agro services</div><div class="card-body">
+            <div class="mb-3"><label class="form-label">Filter by district</label><input type="text" class="form-control" id="agro-district" placeholder="District name"></div>
+            <div id="dash-agro">Loading...</div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="footer-placeholder"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/static/js/layout.js"></script>
+  <script src="/static/js/app.js"></script>
+  <script>
+    (function () {
+      const api = window.FarmIntel.api;
+      FarmIntel.requireAuth(function (user) {
+        document.getElementById('welcome-msg').textContent = 'Welcome, ' + (user.name || user.email) + '.';
+      });
+      function qs(id) { return document.getElementById(id); }
+      api.get('/api/crops').then(r => r.json()).then(function (list) {
+        const html = list.length ? list.map(function (c) {
+          return '<div class="border-bottom py-2"><strong>' + (c.name || '') + '</strong> — ' + (c.season || '') + ', ' + (c.growing_period_days || '') + ' days. Water: ' + (c.water_requirements || '-') + '<br><small>' + (c.description || '') + '</small></div>';
+        }).join('') : 'No crops.';
+        qs('dash-crops').innerHTML = html;
+      }).catch(function () { qs('dash-crops').innerHTML = 'Error loading crops.'; });
+      api.get('/api/fertilizers').then(r => r.json()).then(function (list) {
+        const cropsEl = qs('dash-crops');
+        const extra = list.length ? '<hr><strong>Fertilizer guidance</strong>' + list.map(function (f) {
+          return '<div class="py-1"><strong>' + f.name + '</strong> ' + (f.npk_ratio ? ' NPK ' + f.npk_ratio : '') + ' — ' + (f.usage_instructions || '') + '</div>';
+        }).join('') : '';
+        cropsEl.innerHTML = cropsEl.innerHTML + extra;
+      }).catch(function () {});
+      api.get('/api/schemes').then(r => r.json()).then(function (list) {
+        const html = list.length ? list.map(function (s) {
+          return '<div class="border-bottom py-2"><strong>' + (s.name || '') + '</strong><br>Eligibility: ' + (s.eligibility || '-') + '<br>Benefits: ' + (s.benefits || '-') + (s.deadline ? ' Deadline: ' + s.deadline : '') + (s.link ? ' <a href="' + s.link + '" target="_blank">Link</a>' : '') + '</div>';
+        }).join('') : 'No schemes.';
+        qs('dash-schemes').innerHTML = html;
+      }).catch(function () { qs('dash-schemes').innerHTML = 'Error loading schemes.'; });
+      api.get('/api/market-prices').then(r => r.json()).then(function (list) {
+        const html = list.length ? list.map(function (p) {
+          return '<div class="border-bottom py-2"><strong>' + (p.crop_name || p.id) + '</strong> — ₹' + (p.price_per_kg || '') + '/kg at ' + (p.market_name || '') + ' (' + (p.record_date || '') + ')</div>';
+        }).join('') : 'No prices.';
+        qs('dash-prices').innerHTML = html;
+      }).catch(function () { qs('dash-prices').innerHTML = 'Error loading prices.'; });
+      function loadAgro() {
+        const district = qs('agro-district').value.trim();
+        const url = district ? '/api/agro-services?district=' + encodeURIComponent(district) : '/api/agro-services';
+        api.get(url).then(r => r.json()).then(function (list) {
+          const html = list.length ? list.map(function (a) {
+            return '<div class="border-bottom py-2"><strong>' + (a.name || '') + '</strong> — ' + (a.type || '') + ', ' + (a.district || '') + '<br>Contact: ' + (a.contact_person || '-') + ', Phone: ' + (a.phone || '-') + '<br><small>' + (a.address || '') + '</small></div>';
+          }).join('') : 'No services found.';
+          qs('dash-agro').innerHTML = html;
+        }).catch(function () { qs('dash-agro').innerHTML = 'Error loading.'; });
+      }
+      api.get('/api/agro-services').then(r => r.json()).then(function (list) {
+        const html = list.length ? list.map(function (a) {
+          return '<div class="border-bottom py-2"><strong>' + (a.name || '') + '</strong> — ' + (a.type || '') + ', ' + (a.district || '') + '<br>Contact: ' + (a.contact_person || '-') + ', Phone: ' + (a.phone || '-') + '</div>';
+        }).join('') : 'No services.';
+        qs('dash-agro').innerHTML = html;
+      }).catch(function () { qs('dash-agro').innerHTML = 'Error loading.'; });
+      qs('agro-district').addEventListener('input', loadAgro);
+    })();
+  </script>
+</body>
+</html>

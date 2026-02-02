@@ -1,0 +1,196 @@
+/* Farm Intel - Farmer-friendly responsive styles */
+:root {
+  --farm-green: #2d5a27;
+  --farm-green-light: #4a7c43;
+  --farm-gold: #c9a227;
+  --farm-brown: #5c4033;
+  --farm-cream: #f5f0e6;
+  --farm-white: #fefdfb;
+  --shadow: 0 2px 8px rgba(45, 90, 39, 0.12);
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--farm-cream);
+  color: var(--farm-brown);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  padding: 1.5rem 0;
+}
+
+/* Navbar */
+.navbar-farm {
+  background: linear-gradient(135deg, var(--farm-green) 0%, var(--farm-green-light) 100%) !important;
+  box-shadow: var(--shadow);
+}
+
+.navbar-farm .navbar-brand {
+  font-weight: 700;
+  color: var(--farm-white) !important;
+  font-size: 1.35rem;
+}
+
+.navbar-farm .nav-link {
+  color: rgba(255,255,255,0.9) !important;
+  font-weight: 500;
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem !important;
+}
+
+.navbar-farm .nav-link:hover,
+.navbar-farm .nav-link.active {
+  background: rgba(255,255,255,0.2);
+  color: var(--farm-white) !important;
+}
+
+/* Buttons */
+.btn-farm {
+  background: var(--farm-green);
+  color: var(--farm-white);
+  border: none;
+  font-weight: 600;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius);
+}
+
+.btn-farm:hover {
+  background: var(--farm-green-light);
+  color: var(--farm-white);
+}
+
+.btn-outline-farm {
+  border: 2px solid var(--farm-green);
+  color: var(--farm-green);
+  background: transparent;
+  font-weight: 600;
+}
+
+.btn-outline-farm:hover {
+  background: var(--farm-green);
+  color: var(--farm-white);
+}
+
+/* Cards */
+.card-farm {
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background: var(--farm-white);
+  overflow: hidden;
+}
+
+.card-farm .card-header {
+  background: linear-gradient(135deg, var(--farm-green) 0%, var(--farm-green-light) 100%);
+  color: var(--farm-white);
+  font-weight: 600;
+  border: none;
+  padding: 0.75rem 1rem;
+}
+
+/* Hero */
+.hero-farm {
+  background: linear-gradient(135deg, var(--farm-green) 0%, var(--farm-green-light) 70%);
+  color: var(--farm-white);
+  padding: 3rem 0;
+  border-radius: var(--radius);
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.hero-farm h1 {
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.hero-farm p {
+  opacity: 0.95;
+  font-size: 1.1rem;
+}
+
+/* Sections */
+.section-title {
+  color: var(--farm-green);
+  font-weight: 700;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid var(--farm-gold);
+  display: inline-block;
+}
+
+/* Tables */
+.table-farm thead th {
+  background: var(--farm-green);
+  color: var(--farm-white);
+  font-weight: 600;
+  border: none;
+  padding: 0.75rem;
+}
+
+.table-farm tbody tr:hover {
+  background: rgba(45, 90, 39, 0.06);
+}
+
+/* Forms */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--farm-green);
+  box-shadow: 0 0 0 0.2rem rgba(45, 90, 39, 0.25);
+}
+
+.form-label {
+  font-weight: 600;
+  color: var(--farm-brown);
+}
+
+/* Footer */
+.footer-farm {
+  background: var(--farm-brown);
+  color: var(--farm-cream);
+  padding: 1.5rem 0;
+  margin-top: auto;
+}
+
+.footer-farm a {
+  color: var(--farm-gold);
+  text-decoration: none;
+}
+
+.footer-farm a:hover {
+  text-decoration: underline;
+}
+
+/* Dashboard panels */
+.dash-card {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dash-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(45, 90, 39, 0.18);
+}
+
+/* Search */
+.search-box {
+  max-width: 600px;
+  margin: 0 auto 2rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-farm {
+    padding: 2rem 0.5rem;
+  }
+  .hero-farm h1 {
+    font-size: 1.5rem;
+  }
+}

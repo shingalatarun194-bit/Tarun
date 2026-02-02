@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search - Farm Intel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+  <main>
+    <div class="container">
+      <h2 class="section-title">Search</h2>
+      <div class="search-box">
+        <div class="input-group mb-3">
+          <input type="text" class="form-control" id="search-input" placeholder="Search crops, schemes, services...">
+          <button class="btn btn-farm" type="button" id="search-btn">Search</button>
+        </div>
+      </div>
+      <ul class="nav nav-tabs mb-3" id="searchTabs">
+        <li class="nav-item"><a class="nav-link active" href="#crops" data-bs-toggle="tab">Crops</a></li>
+        <li class="nav-item"><a class="nav-link" href="#fertilizers" data-bs-toggle="tab">Fertilizers</a></li>
+        <li class="nav-item"><a class="nav-link" href="#schemes" data-bs-toggle="tab">Schemes</a></li>
+        <li class="nav-item"><a class="nav-link" href="#prices" data-bs-toggle="tab">Market Prices</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services" data-bs-toggle="tab">Agro Services</a></li>
+      </ul>
+      <div class="tab-content" id="searchContent">
+        <div class="tab-pane fade show active" id="crops">
+          <div class="card card-farm"><div class="card-body"><div id="crops-list">Loading...</div></div></div>
+        </div>
+        <div class="tab-pane fade" id="fertilizers">
+          <div class="card card-farm"><div class="card-body"><div id="fertilizers-list">Loading...</div></div></div>
+        </div>
+        <div class="tab-pane fade" id="schemes">
+          <div class="card card-farm"><div class="card-body"><div id="schemes-list">Loading...</div></div></div>
+        </div>
+        <div class="tab-pane fade" id="prices">
+          <div class="card card-farm"><div class="card-body"><div id="prices-list">Loading...</div></div></div>
+        </div>
+        <div class="tab-pane fade" id="services">
+          <div class="card card-farm"><div class="card-body"><div id="services-list">Loading...</div></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="footer-placeholder"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/static/js/layout.js"></script>
+  <script src="/static/js/app.js"></script>
+  <script>
+    (function () {
+      const api = window.FarmIntel.api;
+      function qs(id) { return document.getElementById(id); }
+      function filter(list, term) {
+        if (!term) return list;
+        term = term.toLowerCase();
+        return list.filter(function (x) {
+          return JSON.stringify(x).toLowerCase().indexOf(term) !== -1;
+        });
+      }
+      function renderCrops(list) {
+        const html = list.length ? list.map(function (c) {
+          return '<div class="border-bottom py-2"><strong>' + (c.name || '') + '</strong> ' + (c.season ? ' — ' + c.season : '') + '<br><small class="text-muted">' + (c.description || '') + '</small></div>';
+        }).join('') : '<p class="text-muted">No crops found.</p>';
+        qs('crops-list').innerHTML = html;
+      }
+      function renderFertilizers(list) {
+        const html = list.length ? list.map(function (f) {
+          return '<div class="border-bottom py-2"><strong>' + (f.name || '') + '</strong> ' + (f.npk_ratio ? ' NPK ' + f.npk_ratio : '') + '<br><small>' + (f.usage_instructions || '') + '</small></div>';
+        }).join('') : '<p class="text-muted">No fertilizers found.</p>';
+        qs('fertilizers-list').innerHTML = html;
+      }
+      function renderSchemes(list) {
+        const html = list.length ? list.map(function (s) {
+          return '<div class="border-bottom py-2"><strong>' + (s.name || '') + '</strong><br><small>' + (s.description || '') + '</small>' + (s.link ? ' <a href="' + s.link + '" target="_blank">Link</a>' : '') + '</div>';
+        }).join('') : '<p class="text-muted">No schemes found.</p>';
+        qs('schemes-list').innerHTML = html;
+      }
+      function renderPrices(list) {
+        const html = list.length ? list.map(function (p) {
+          return '<div class="border-bottom py-2"><strong>' + (p.crop_name || p.id) + '</strong> — ₹' + (p.price_per_kg || '') + '/kg at ' + (p.market_name || '') + ' (' + (p.record_date || '') + ')</div>';
+        }).join('') : '<p class="text-muted">No prices found.</p>';
+        qs('prices-list').innerHTML = html;
+      }
+      function renderServices(list) {
+        const html = list.length ? list.map(function (a) {
+          return '<div class="border-bottom py-2"><strong>' + (a.name || '') + '</strong> — ' + (a.type || '') + ', ' + (a.district || '') + '<br><small>Phone: ' + (a.phone || '-') + '</small></div>';
+        }).join('') : '<p class="text-muted">No agro services found.</p>';
+        qs('services-list').innerHTML = html;
+      }
+      let crops = [], fertilizers = [], schemes = [], prices = [], services = [];
+      function loadAll() {
+        api.get('/api/crops').then(r => r.json()).then(function (data) { crops = data; renderCrops(crops); }).catch(function () { qs('crops-list').innerHTML = 'Error loading.'; });
+        api.get('/api/fertilizers').then(r => r.json()).then(function (data) { fertilizers = data; renderFertilizers(fertilizers); }).catch(function () { qs('fertilizers-list').innerHTML = 'Error loading.'; });
+        api.get('/api/schemes').then(r => r.json()).then(function (data) { schemes = data; renderSchemes(schemes); }).catch(function () { qs('schemes-list').innerHTML = 'Error loading.'; });
+        api.get('/api/market-prices').then(r => r.json()).then(function (data) { prices = data; renderPrices(prices); }).catch(function () { qs('prices-list').innerHTML = 'Error loading.'; });
+        api.get('/api/agro-services').then(r => r.json()).then(function (data) { services = data; renderServices(services); }).catch(function () { qs('services-list').innerHTML = 'Error loading.'; });
+      }
+      loadAll();
+      qs('search-btn').addEventListener('click', function () {
+        var term = qs('search-input').value.trim();
+        renderCrops(filter(crops, term));
+        renderFertilizers(filter(fertilizers, term));
+        renderSchemes(filter(schemes, term));
+        renderPrices(filter(prices, term));
+        renderServices(filter(services, term));
+      });
+    })();
+  </script>
+</body>
+</html>
